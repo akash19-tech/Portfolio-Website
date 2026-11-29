@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akash Mishra — Machine Learning Engineer & Data Scientist</title>
+  <meta name="description" content="Portfolio of Akash Mishra — Machine Learning Engineer at TCS, specializing in XGBoost, Deep Learning, LLMs/RAG, Quantitative ML, and AWS Cloud." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      let theme = "dark";
+      try { theme = localStorage.getItem("portfolio-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (_) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <nav class="section-dots" aria-label="Section navigation">
+    <a href="#hero" class="section-dot active" data-section="hero" aria-label="Home"><span>01</span></a>
+    <a href="#experience" class="section-dot" data-section="experience" aria-label="Experience"><span>02</span></a>
+    <a href="#projects" class="section-dot" data-section="projects" aria-label="Projects"><span>03</span></a>
+    <a href="#skills" class="section-dot" data-section="skills" aria-label="Skills"><span>04</span></a>
+    <a href="#credentials" class="section-dot" data-section="credentials" aria-label="Credentials"><span>05</span></a>
+    <a href="#contact" class="section-dot" data-section="contact" aria-label="Contact"><span>06</span></a>
+  </nav>
+  <!-- Ambient Neural Canvas & Grid -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-bracket">&lt;</span>AM<span class="brand-slash">/</span><span class="brand-bracket">&gt;</span>
+        <span class="brand-name">Akash.Mishra</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#credentials" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle theme">
+          <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>
+        </button>
+        <button id="cmd-trigger" class="cmd-btn" type="button" title="Open Command Palette (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          <span>Cmd</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-nav" class="mobile-nav hidden">
+      <a href="#experience" class="mobile-link">Experience</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#credentials" class="mobile-link">Education &amp; Awards</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span class="mono">ML Engineer @ TCS · Noida, India</span>
+          </div>
+
+          <h1 class="hero-title">
+            Akash Mishra
+            <span class="hero-subtitle-gradient">ML Engineer · Quant, RAG &amp; AI Agents</span>
+          </h1>
+
+          <!-- <p class="hero-desc">
+            Building production <strong>XGBoost/LightGBM</strong> workflows on <strong>AWS</strong>,
+            HFT backtesting engines, and <strong>LLM/RAG</strong> pipelines.
+          </p> -->
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="Akash_Mishra_Resume.pdf" download="Akash_Mishra_Resume.pdf" id="download-resume-btn" class="btn btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <button type="button" class="btn btn-ghost copy-btn" data-copy="aakuakash091@gmail.com" title="Copy Email">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span class="mono">aakuakash091@gmail.com</span>
+            </button>
+          </div>
+
+          <div class="social-row">
+            <a href="https://github.com/akash19-tech" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>akash19-tech</span>
+            </a>
+            <a href="https://linkedin.com/in/akashmishra190" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>akashmishra190</span>
+            </a>
+            <a href="https://leetcode.com/u/Akash-190" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <span>LeetCode: Akash-190</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Widget -->
+        <div class="hero-terminal bento-card reveal" data-delay="150">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title mono">akash@ml-node:~</span>
+            <span class="terminal-badge mono">interactive</span>
+          </div>
+
+          <div class="terminal-body mono" id="terminal-output">
+            <div class="term-line"><span class="term-prompt">$</span> cat profile.json</div>
+            <div class="term-json">
+              {<br />
+              &nbsp;&nbsp;<span class="key">"name"</span>: <span class="str">"Akash Mishra"</span>,<br />
+              &nbsp;&nbsp;<span class="key">"role"</span>: <span class="str">"Machine Learning Engineer"</span>,<br />
+              &nbsp;&nbsp;<span class="key">"company"</span>: <span class="str">"TCS"</span>,<br />
+              &nbsp;&nbsp;<span class="key">"focus"</span>: [<span class="str">"MLOps"</span>, <span class="str">"LLMs/RAG"</span>, <span class="str">"Quant ML"</span>, <span class="str">"CV"</span>],<br />
+              &nbsp;&nbsp;<span class="key">"leetcode_solved"</span>: <span class="num">500</span>+<br />
+              }
+            </div>
+            <div class="term-hint">Try typing <span class="cmd-chip" data-cmd="help">help</span>, <span class="cmd-chip" data-cmd="metrics">metrics</span>, <span class="cmd-chip" data-cmd="stack">stack</span>, or <span class="cmd-chip" data-cmd="experience">experience</span></div>
+          </div>
+
+          <form id="terminal-form" class="terminal-input-row mono" autocomplete="off">
+            <span class="term-prompt">$</span>
+            <input type="text" id="terminal-input" placeholder="type a command (e.g. help)..." aria-label="Interactive terminal command input" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics Strip -->
+    <section class="metrics-strip section-compact">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-card bento-card reveal">
+            <div class="metric-value mono"><span class="counter" data-target="38">0</span>%</div>
+            <div class="metric-label">PR Triage Speedup</div>
+            <div class="metric-sub">60 → 37 min via XGBoost &amp; LightGBM @ TCS</div>
+          </div>
+          <div class="metric-card bento-card reveal" data-delay="80">
+            <div class="metric-value mono"><span class="counter" data-target="16">0</span>%</div>
+            <div class="metric-label">Backtest Optimization</div>
+            <div class="metric-sub">Python HFT Engine @ Pranjali Growcap</div>
+          </div>
+          <div class="metric-card bento-card reveal" data-delay="160">
+            <div class="metric-value mono"><span class="counter" data-target="30">0</span>%</div>
+            <div class="metric-label">RAG Retrieval Gain</div>
+            <div class="metric-sub">SmartDoc Multi-Format Q&amp;A Pipeline</div>
+          </div>
+          <div class="metric-card bento-card reveal" data-delay="240">
+            <div class="metric-value mono"><span class="counter" data-target="83">0</span>%</div>
+            <div class="metric-label">U-Net Segmentation</div>
+            <div class="metric-sub">400 Epochs · IoU &amp; Dice Evaluated</div>
+          </div>
+          <div class="metric-card leetcode-card bento-card reveal" data-delay="320">
+            <div class="leetcode-head">
+              <div>
+                <div class="metric-value mono"><span class="counter" data-target="500">0</span>+</div>
+                <div class="metric-label">LeetCode Solved</div>
+              </div>
+              <a href="https://leetcode.com/u/Akash-190" target="_blank" rel="noopener noreferrer" class="metric-link" aria-label="Open LeetCode profile">↗</a>
+            </div>
+            <div class="leetcode-chart" aria-label="Problem-solving categories">
+              <div class="leetcode-bar"><span style="--height: 88%"></span><small>DP</small></div>
+              <div class="leetcode-bar"><span style="--height: 76%"></span><small>Graph</small></div>
+              <div class="leetcode-bar"><span style="--height: 68%"></span><small>Tree</small></div>
+              <div class="leetcode-bar"><span style="--height: 57%"></span><small>Greedy</small></div>
+              <div class="leetcode-bar"><span style="--height: 82%"></span><small>Array</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">01 // CAREER_LOG</span>
+          <h2 class="section-title">Experience</h2>
+          <p class="section-subtitle">Production ML automation, quantitative finance backtesting, and end-to-end data science.</p>
+        </div>
+
+        <div class="career-timeline reveal" aria-label="Career timeline">
+          <article class="career-item active" data-exp="tcs">
+            <div class="career-marker"><span></span></div>
+            <div class="career-date mono">2026 — PRESENT</div>
+            <div class="career-card bento-card">
+              <div class="career-card-head">
+                <div>
+                  <span class="career-company">TCS</span>
+                  <h3>Machine Learning Engineer</h3>
+                </div>
+                <span class="exp-badge current">Current</span>
+              </div>
+              <ul class="career-bullets">
+                <li>Developed ML-driven PR classification and prioritization workflows using <strong>XGBoost</strong> and <strong>LightGBM</strong>, reducing processing time from <strong>60 to 37 minutes (38% improvement)</strong>.</li>
+                <li>Applied <strong>Scikit-learn</strong> and Python-based data processing for intelligent classification and decision support.</li>
+                <li>Used <strong>AWS S3, Lambda, EC2, and Glue</strong> to support scalable cloud-based automation workflows.</li>
+              </ul>
+              <div class="tag-row"><span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">AWS</span></div>
+            </div>
+          </article>
+          <article class="career-item" data-exp="hft">
+            <div class="career-marker"><span></span></div>
+            <div class="career-date mono">MAR — JUN 2025</div>
+            <div class="career-card bento-card">
+              <div class="career-card-head">
+                <div>
+                  <span class="career-company">Pranjali Growcap</span>
+                  <h3>Data Science Intern · HFT</h3>
+                </div>
+              </div>
+              <ul class="career-bullets">
+                <li>Enhanced algorithmic trading strategies through quantitative analysis, statistical modelling, and alpha-decay analysis using <strong>Python, Pandas, NumPy, and Statsmodels</strong>.</li>
+                <li>Optimized the Python backtesting framework by <strong>16%</strong> and built real-time dashboards with <strong>Streamlit</strong> and <strong>Plotly</strong>.</li>
+                <li>Backtested strategies on Tick and OHLCV data with <strong>TA-Lib</strong> indicators including RSI, MACD, and SuperTrend.</li>
+              </ul>
+              <div class="tag-row"><span class="tag">Quant ML</span><span class="tag">Streamlit</span><span class="tag">TA-Lib</span></div>
+            </div>
+          </article>
+          <article class="career-item" data-exp="feynn">
+            <div class="career-marker"><span></span></div>
+            <div class="career-date mono">MAY — JUL 2024</div>
+            <div class="career-card bento-card">
+              <div class="career-card-head">
+                <div>
+                  <span class="career-company">Feynn Labs</span>
+                  <h3>Data Science Intern</h3>
+                </div>
+              </div>
+              <ul class="career-bullets">
+                <li>Executed end-to-end preprocessing, feature engineering, and exploratory analysis using <strong>Python, Pandas, NumPy, and SciPy</strong>.</li>
+                <li>Created interactive visualizations with <strong>Plotly</strong> and <strong>Matplotlib</strong> to deliver actionable business insights.</li>
+                <li>Developed supervised and unsupervised models with <strong>Scikit-learn</strong>, including <strong>K-Means clustering</strong> for customer segmentation.</li>
+              </ul>
+              <div class="tag-row"><span class="tag">Scikit-learn</span><span class="tag">K-Means</span><span class="tag">Plotly</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">02 // SYSTEM_BUILDS</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">End-to-end AI systems engineered from data ingestion to model evaluation.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: SmartDoc Assistant -->
+          <article class="project-card bento-card reveal">
+            <div class="project-top">
+              <div class="project-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              </div>
+              <div class="project-stat mono">+30% Retrieval Efficiency</div>
+            </div>
+
+            <h3 class="project-title">SmartDoc Assistant</h3>
+            <p class="project-desc">
+              A modular Retrieval-Augmented Generation (RAG) pipeline for Q&amp;A across multi-format documents
+              (PDF, DOCX, TXT). Integrates transformer embeddings, vector search, and mock + real LLMs with
+              scalability for multi-hop reasoning.
+            </p>
+
+            <!-- Mini Architecture Flow -->
+            <div class="arch-flow mono" aria-label="RAG Architecture Flow">
+              <span class="arch-node">PDF/DOCX/TXT</span>
+              <span class="arch-arrow">→</span>
+              <span class="arch-node">Embeddings</span>
+              <span class="arch-arrow">→</span>
+              <span class="arch-node">Vector DB</span>
+              <span class="arch-arrow">→</span>
+              <span class="arch-node accent">LLM Q&amp;A</span>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Vector Database</span>
+              <span class="tag">Transformers</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">LLM</span>
+            </div>
+
+            <div class="project-footer">
+              <button class="project-link project-details-btn" type="button" data-project="smartdoc">View Case Study →</button>
+              <a href="https://github.com/akash19-tech" target="_blank" rel="noopener noreferrer" class="project-link mono">GitHub ↗</a>
+            </div>
+            <div class="project-lifecycle" aria-label="Project lifecycle">
+              <span class="complete"><i></i><b>Collect</b></span>
+              <span class="complete"><i></i><b>Model</b></span>
+              <span class="complete"><i></i><b>Deploy</b></span>
+              <span class="complete"><i></i><b>Evaluate</b></span>
+            </div>
+          </article>
+
+          <!-- Project 2: U-Net Based Image Segmentation -->
+          <article class="project-card bento-card reveal" data-delay="120">
+            <div class="project-top">
+              <div class="project-icon icon-emerald">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </div>
+              <div class="project-stat mono emerald">83% Accuracy · 400 Epochs</div>
+            </div>
+
+            <h3 class="project-title">U-Net Based Image Segmentation</h3>
+            <p class="project-desc">
+              Pixel-wise semantic segmentation model built on the U-Net encoder-decoder architecture.
+              Trained for 400 epochs with minimal overfitting, rigorously evaluated via IoU and Dice Coefficient
+              with visual mask-prediction diagnostics.
+            </p>
+
+            <!-- Mini Architecture Flow -->
+            <div class="arch-flow mono" aria-label="U-Net Architecture Flow">
+              <span class="arch-node">Input Image</span>
+              <span class="arch-arrow">→</span>
+              <span class="arch-node">Encoder</span>
+              <span class="arch-arrow">→</span>
+              <span class="arch-node">Skip + Decoder</span>
+              <span class="arch-arrow">→</span>
+              <span class="arch-node emerald">IoU / Dice Mask</span>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Deep Learning</span>
+              <span class="tag">U-Net</span>
+              <span class="tag">IoU &amp; Dice</span>
+            </div>
+
+            <div class="project-footer">
+              <button class="project-link project-details-btn" type="button" data-project="unet">View Case Study →</button>
+              <a href="https://github.com/akash19-tech" target="_blank" rel="noopener noreferrer" class="project-link mono">GitHub ↗</a>
+            </div>
+            <div class="project-lifecycle" aria-label="Project lifecycle">
+              <span class="complete"><i></i><b>Collect</b></span>
+              <span class="complete"><i></i><b>Model</b></span>
+              <span class="complete"><i></i><b>Deploy</b></span>
+              <span class="complete"><i></i><b>Evaluate</b></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">03 // TECH_STACK</span>
+          <h2 class="section-title">Technical Arsenal</h2>
+          <p class="section-subtitle">Tools, frameworks, and cloud infrastructure across the ML lifecycle.</p>
+        </div>
+
+        <div class="skills-filter reveal" role="tablist" aria-label="Skill Categories">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ml">ML &amp; Deep Learning</button>
+          <button class="filter-btn" data-filter="llm">LLMs &amp; RAG</button>
+          <button class="filter-btn" data-filter="cloud">Cloud &amp; DevOps</button>
+          <button class="filter-btn" data-filter="data">Languages &amp; Analytics</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <div class="skill-card bento-card reveal" data-cat="data">
+            <div class="skill-cat-head">
+              <span class="mono skill-cat-tag">01</span>
+              <h3>Languages</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">C++</span>
+              <span class="skill-chip">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-card bento-card reveal" data-cat="ml">
+            <div class="skill-cat-head">
+              <span class="mono skill-cat-tag">02</span>
+              <h3>Machine Learning &amp; Data Science</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">XGBoost</span>
+              <span class="skill-chip">LightGBM</span>
+              <span class="skill-chip">Scikit-learn</span>
+              <span class="skill-chip">NumPy</span>
+              <span class="skill-chip">Pandas</span>
+              <span class="skill-chip">SciPy</span>
+              <span class="skill-chip">Statsmodels</span>
+              <span class="skill-chip">TA-Lib</span>
+            </div>
+          </div>
+
+          <div class="skill-card bento-card reveal" data-cat="ml">
+            <div class="skill-cat-head">
+              <span class="mono skill-cat-tag">03</span>
+              <h3>Deep Learning</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">PyTorch</span>
+              <span class="skill-chip">TensorFlow</span>
+              <span class="skill-chip">Keras</span>
+              <span class="skill-chip">CNNs</span>
+              <span class="skill-chip">RNNs</span>
+              <span class="skill-chip">Transformers</span>
+              <span class="skill-chip">Hugging Face</span>
+            </div>
+          </div>
+
+          <div class="skill-card bento-card reveal" data-cat="llm">
+            <div class="skill-cat-head">
+              <span class="mono skill-cat-tag">04</span>
+              <h3>LLMs &amp; RAG</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">LangChain</span>
+              <span class="skill-chip">LLaMA.cpp</span>
+              <span class="skill-chip">OpenAI API</span>
+              <span class="skill-chip">FAISS</span>
+              <span class="skill-chip">ChromaDB</span>
+              <span class="skill-chip">Pinecone</span>
+              <span class="skill-chip">Vector Databases</span>
+            </div>
+          </div>
+
+          <div class="skill-card bento-card reveal" data-cat="cloud">
+            <div class="skill-cat-head">
+              <span class="mono skill-cat-tag">05</span>
+              <h3>Cloud &amp; Developer Tools</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">AWS (S3, Lambda, EC2, Glue)</span>
+              <span class="skill-chip">GCP</span>
+              <span class="skill-chip">Docker</span>
+              <span class="skill-chip">VS Code</span>
+              <span class="skill-chip">Jupyter Notebook</span>
+            </div>
+          </div>
+
+          <div class="skill-card bento-card reveal" data-cat="data">
+            <div class="skill-cat-head">
+              <span class="mono skill-cat-tag">06</span>
+              <h3>Analytics &amp; Visualization</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Streamlit</span>
+              <span class="skill-chip">Plotly</span>
+              <span class="skill-chip">Matplotlib</span>
+              <span class="skill-chip">Power BI</span>
+              <span class="skill-chip">Tableau</span>
+              <span class="skill-chip">Excel</span>
+            </div>
+          </div>
+
+          <div class="proficiency-panel bento-card reveal">
+            <div class="proficiency-header">
+              <div>
+                <span class="section-tag mono">CORE_PROFICIENCY</span>
+                <h3>Where I operate deepest</h3>
+              </div>
+              <span class="proficiency-note mono">0 — 100</span>
+            </div>
+            <div class="proficiency-grid">
+              <div class="proficiency-item" data-level="92"><div class="proficiency-label"><span>Python &amp; ML</span><strong>92%</strong></div><div class="proficiency-track"><i></i></div></div>
+              <div class="proficiency-item" data-level="88"><div class="proficiency-label"><span>LLMs &amp; RAG</span><strong>88%</strong></div><div class="proficiency-track"><i></i></div></div>
+              <div class="proficiency-item" data-level="84"><div class="proficiency-label"><span>Deep Learning</span><strong>84%</strong></div><div class="proficiency-track"><i></i></div></div>
+              <div class="proficiency-item" data-level="86"><div class="proficiency-label"><span>Data Engineering</span><strong>86%</strong></div><div class="proficiency-track"><i></i></div></div>
+              <div class="proficiency-item" data-level="78"><div class="proficiency-label"><span>AWS &amp; Cloud</span><strong>78%</strong></div><div class="proficiency-track"><i></i></div></div>
+              <div class="proficiency-item" data-level="80"><div class="proficiency-label"><span>Quantitative ML</span><strong>80%</strong></div><div class="proficiency-track"><i></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Leadership / Achievements -->
+    <section id="credentials" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">04 // CREDENTIALS</span>
+          <h2 class="section-title">Education &amp; Recognition</h2>
+        </div>
+
+        <div class="credentials-grid">
+          <div class="bento-card credential-card reveal">
+            <div class="cred-badge mono">EDUCATION</div>
+            <h3>DeenBandhu Chhotu Ram University of Science and Technology</h3>
+            <p class="cred-degree">B.Tech in Computer Science Engineering — Specialization in Data Science</p>
+            <div class="cred-meta mono">
+              <span>Dec 2021 – Jun 2025</span>
+              <span>•</span>
+              <span>Sonipat, Haryana</span>
+              <span>•</span>
+              <span class="highlight-text">CGPA: 7.7</span>
+            </div>
+          </div>
+
+          <div class="bento-card credential-card reveal" data-delay="100">
+            <div class="cred-badge mono emerald">HACKATHON</div>
+            <h3>Smart India Hackathon — State Level</h3>
+            <p class="cred-desc">
+              Reached the State Level in India's premier national hackathon, demonstrating rapid prototyping,
+              teamwork, and engineering under competitive constraints.
+            </p>
+          </div>
+
+          <div class="bento-card credential-card reveal" data-delay="200">
+            <div class="cred-badge mono indigo">ALGORITHMS</div>
+            <h3>500+ Problems Solved on LeetCode</h3>
+            <p class="cred-desc">
+              Sustained algorithmic problem-solving across graphs, dynamic programming, trees, and system logic
+              over one year (<a href="https://leetcode.com/u/Akash-190" target="_blank" rel="noopener noreferrer" class="inline-link">@Akash-190</a>).
+            </p>
+          </div>
+        </div>
+
+        <div class="certification-section reveal">
+          <div class="certification-head">
+            <div>
+              <span class="section-tag mono">CONTINUOUS_LEARNING</span>
+              <h3>Certifications &amp; Specializations</h3>
+            </div>
+            <div class="cert-controls">
+              <button type="button" class="cert-btn" data-cert-direction="-1" aria-label="Previous certification">←</button>
+              <button type="button" class="cert-btn" data-cert-direction="1" aria-label="Next certification">→</button>
+            </div>
+          </div>
+          <div class="cert-carousel" id="cert-carousel">
+            <article class="cert-card bento-card">
+              <span class="cert-icon">☁</span>
+              <div><span class="mono cert-provider">AWS</span><h4>Cloud Computing</h4><p>Data, storage, compute &amp; automation</p></div>
+            </article>
+            <article class="cert-card bento-card">
+              <span class="cert-icon">AI</span>
+              <div><span class="mono cert-provider">DATA SCIENCE</span><h4>Machine Learning</h4><p>Classical ML &amp; model evaluation</p></div>
+            </article>
+            <article class="cert-card bento-card">
+              <span class="cert-icon">⌗</span>
+              <div><span class="mono cert-provider">GENERATIVE AI</span><h4>LLMs &amp; RAG Systems</h4><p>Embeddings, retrieval &amp; agents</p></div>
+            </article>
+            <article class="cert-card bento-card">
+              <span class="cert-icon">PY</span>
+              <div><span class="mono cert-provider">PYTHON</span><h4>Applied Data Analysis</h4><p>Python, Pandas &amp; visualization</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box bento-card reveal">
+          <div class="contact-info">
+            <span class="section-tag mono">05 // CONNECT</span>
+            <h2 class="section-title">Let's Build Something Intelligent</h2>
+            <p class="contact-desc">
+              Open to collaborating on Machine Learning systems, LLM/RAG architectures, quantitative research,
+              and cloud-native AI engineering.
+            </p>
+
+            <div class="contact-methods">
+              <button type="button" class="contact-item copy-btn" data-copy="aakuakash091@gmail.com">
+                <span class="contact-label mono">EMAIL</span>
+                <span class="contact-val">aakuakash091@gmail.com</span>
+                <span class="copy-hint mono">Click to copy</span>
+              </button>
+
+              <a href="https://linkedin.com/in/akashmishra190" target="_blank" rel="noopener noreferrer" class="contact-item contact-link-card">
+                <span class="contact-label mono">LINKEDIN</span>
+                <span class="contact-val">linkedin.com/in/akashmishra190</span>
+                <span class="copy-hint mono">Open profile →</span>
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form">
+            <div class="form-group">
+              <label for="c-name" class="mono">Name</label>
+              <input type="text" id="c-name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="c-email" class="mono">Email</label>
+              <input type="email" id="c-email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="c-msg" class="mono">Message</label>
+              <textarea id="c-msg" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="mono">© <span id="year"></span> Akash Mishra · Built with precision &amp; neural aesthetics.</p>
+      <div class="footer-links mono">
+        <a href="https://github.com/akash19-tech" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/akashmishra190" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://leetcode.com/u/Akash-190" target="_blank" rel="noopener noreferrer">LeetCode</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal -->
+  <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="cmd-input" placeholder="Type a command or jump to section..." autocomplete="off" />
+        <kbd class="mono">ESC</kbd>
+      </div>
+
+      <!-- Project Case Study Dialog -->
+      <div id="project-modal" class="project-modal hidden" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+        <div class="project-modal-backdrop" data-close-project></div>
+        <div class="project-modal-dialog bento-card">
+          <div class="project-modal-top">
+            <div>
+              <span class="section-tag mono" id="project-modal-tag">CASE_STUDY</span>
+              <h2 id="project-modal-title">Project</h2>
+            </div>
+            <button type="button" class="project-modal-close" data-close-project aria-label="Close project case study">×</button>
+          </div>
+          <div id="project-modal-content"></div>
+        </div>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
