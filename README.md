@@ -24,15 +24,9 @@ A responsive, single-page portfolio for presenting Akash Mishra's machine learni
 └── Akash_Mishra_Resume.pdf  # Resume downloaded from the hero section
 ```
 
-## Run locally
+## Run
 
-No installation is required. From the project directory, start a local static server:
-
-```bash
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000> in a browser. Serving over HTTP is recommended so the resume download and browser APIs work consistently.
+open <https://singular-twilight-843617.netlify.app/> in a browser.
 
 ## Customization
 
